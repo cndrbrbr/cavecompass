@@ -12,9 +12,9 @@ The preceding Gate 2 rule applies except for the explicit ADR-009 waiver of acti
 Repository: `cndrbrbr/cavecompass`. Akzeptierte zentrale Revision:
 [`b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4`](https://github.com/cndrbrbr/dev-standards/blob/b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4/doxs/architecture/adr/README.md).
 Lokale Entscheidung: [ADR-0001 (ADR-009)](architektur/adr/0001-adr-009-minecraft-ausnahme.md).
-Die vorgeschlagene Policy gilt nicht als angenommen, solange der berechtigte Mensch
-die Adoption nicht auf main angenommen und gemergt hat. Der Adoptions-PR selbst
-ist ausschließlich menschlich nach der vorherigen Policy zu mergen.
+Status: Accepted. Die Adoption wurde mit [PR #1](https://github.com/cndrbrbr/cavecompass/pull/1)
+menschlich auf main gemergt (Merge-SHA `dbcc35ee3eb4263a51dcd95307271a4baa4d4056`).
+Änderungen an dieser Policy brauchen erneut Gate 1 und Gate 2.
 Gate 1 muss Repository, PR, Entwurfs-SHA und genehmigten Umfang nennen;
 Gate 2 umfasst zusätzlich die ausdrückliche menschliche Merge-Freigabe.
 
