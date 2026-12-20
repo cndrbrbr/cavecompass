@@ -74,22 +74,21 @@ nothing is found within the radius the tooltip says so.
 
 ## Building
 
-```
-mvn clean package                  # default: Minecraft/Spigot 1.21.11
-mvn clean package -P mc-26.3       # Minecraft/Spigot 26.3
+Use JDK 25 for builds; the plugin bytecode target remains Java 21.
+
+```bash
+mvn clean package                 # Minecraft/Spigot 1.21.11 (default)
+mvn clean package -P mc-26.3        # Minecraft/Spigot 26.3
+mvn clean package -P mc-26.4        # Minecraft/Spigot 26.4
+mvn clean package -P mc-26.4.1      # Minecraft/Spigot 26.4.1
 ```
 
-Two Maven profiles are available since the plugin's own code has no
-version-specific dependencies — only the `spigot-api` version and the
-`plugin.yml` `api-version` differ between them (see `pom.xml`). Each
-produces a differently-named jar in `target/`. Building the `mc-26.3`
-profile needs a JDK new enough to read its classfiles (25+); the plugin's
-own compiled output still targets release 21 either way, so both jars run
-fine on an older server JVM.
-
-CI builds both profiles on every push. Each Minecraft version gets its own
-GitHub Release: a tag `v<version>-mc<minecraft>` (e.g. `v0.10.1-mc26.3`)
-builds and publishes only the jar for that version.
+The four variants differ in their Spigot API dependency and, except for 26.4 and
+26.4.1 (both `26.4`), in their plugin API version.
+Each produces a version-classified jar in `target/`. The existing CI builds
+all four on ordinary branch pushes and pull requests. A tag
+`v<version>-mc<minecraft>` (e.g. `v0.10.1-mc26.4`) builds and publishes the
+matching version only.
 
 ## Tests
 
@@ -100,3 +99,11 @@ mvn test
 The cave-finding geometry, the openness filter, the block-cluster filter,
 command argument parsing and the vertical-hint formatting are all covered by plain unit tests with no Bukkit server
 needed (`BlockLookup` abstracts the world away for this purpose).
+
+## Documentation
+
+- [Player guide](USER_GUIDE.md)
+- [Administration guide](ADMIN_GUIDE.md)
+- [Architecture (arc42)](architektur/README.md)
+- [Local ADR-009 adoption (Proposed)](architektur/adr/0001-adr-009-minecraft-ausnahme.md)
+- [Development policy](AGENTS.md)
