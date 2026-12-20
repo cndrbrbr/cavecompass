@@ -1,0 +1,6 @@
+name: CaveCompassServerTest
+version: '1'
+main: de.cndrbrbr.cavecompass.servertest.ServerTestPlugin
+api-version: '26.4'
+depend: [CaveCompass]
+description: Test-only plugin. Never install it on a real server, it shuts the server down.

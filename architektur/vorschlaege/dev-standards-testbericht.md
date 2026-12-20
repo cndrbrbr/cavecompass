@@ -61,3 +61,14 @@ Kein Java-Code geändert.
 - Lokal: 9 Policy-Testmethoden und zentraler Checker erfolgreich; Maven nicht installiert.
 - Nicht ausgeführt: Ladetest auf einem Spigot-Server 26.4.1.
 - CI-Ergebnis im PR dokumentiert.
+
+## Servertest mit simuliertem Spieler, 20.12.2026
+`integration-test/run.sh` auf Spigot 26.4.1 (Build 4680, SHA-256
+`31af910fd8e490ce3dc9f1d488708751cc9e2ba50f06b008fe171ffaba03d871`), Java 25, Container ohne Netz.
+Geprüftes JAR: `CaveCompass-0.10.1-mc26.4.1.jar` aus dem
+[Build auf main](https://github.com/cndrbrbr/cavecompass/actions/runs/50644576069), SHA-256
+`5d983fcb675ee4f0285d709e8110ea15e86aeef1c14f93b7cc417013c110b5de`.
+- 28 von 28 Prüfungen erfolgreich: Laden, Kompassvergabe, Höhlen- und Blocksuche, Höhenhinweis,
+  ungültige Eingaben, kein Treffer, Aktualisierung nach Ortswechsel, Beenden.
+- Gegenprobe: JAR mit unerfüllbarer Höhlengröße und JAR mit fehlender Klasse schlagen beide fehl.
+- Nicht geprüft: Darstellung im echten Minecraft-Client, natürlich erzeugte Höhlen, Last, andere Versionen.

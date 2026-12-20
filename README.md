@@ -100,6 +100,22 @@ The cave-finding geometry, the openness filter, the block-cluster filter,
 command argument parsing and the vertical-hint formatting are all covered by plain unit tests with no Bukkit server
 needed (`BlockLookup` abstracts the world away for this purpose).
 
+### Server test with a simulated player
+
+[`integration-test/`](integration-test) starts a throwaway Spigot server, lets a
+[simulated player](integration-test/src/de/cndrbrbr/cavecompass/servertest/SimulatedPlayer.java)
+join without a Minecraft client, and checks the command, the needle target and
+the height hint against caves and bee nests it builds itself:
+
+```sh
+java -jar BuildTools.jar --rev 26.4.1 --compile SPIGOT
+EULA=true integration-test/run.sh spigot-26.4.1.jar target/CaveCompass-0.10.1-mc26.4.1.jar
+```
+
+It needs Java 25 and uses server internals, so it targets Minecraft 26.4.1 and may
+need changes for other versions. `EULA=true` means you accept the
+[Minecraft EULA](https://aka.ms/MinecraftEULA). It is run by hand, not by CI.
+
 ## Documentation
 
 - [Player guide](USER_GUIDE.md)
