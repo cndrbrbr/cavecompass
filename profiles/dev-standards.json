@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "paths": {
+    "agents": "AGENTS.md",
+    "architecture": "architektur/README.md",
+    "adr": "architektur/adr/0001-adr-009-minecraft-ausnahme.md",
+    "admin": "ADMIN_GUIDE.md",
+    "user": "USER_GUIDE.md",
+    "test_report": "architektur/vorschlaege/dev-standards-testbericht.md"
+  },
+  "exceptions": [],
+  "components": [
+    {
+      "id": "maven_mc12111",
+      "stack": "java-maven",
+      "runtime": "25",
+      "runner": "ubuntu-latest",
+      "directory": ".",
+      "test_mode": "surefire"
+    },
+    {
+      "id": "maven_mc263",
+      "stack": "java-maven",
+      "runtime": "25",
+      "runner": "ubuntu-latest",
+      "directory": ".",
+      "test_mode": "surefire"
+    },
+    {
+      "id": "maven_mc264",
+      "stack": "java-maven",
+      "runtime": "25",
+      "runner": "ubuntu-latest",
+      "directory": ".",
+      "test_mode": "surefire"
+    }
+  ]
+}

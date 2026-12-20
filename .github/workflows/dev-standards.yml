@@ -1,0 +1,60 @@
+name: dev-standards
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  maven_mc12111:
+    uses: cndrbrbr/dev-standards/.github/workflows/java-maven-ci.yml@f2e60e2f0a11225deab6996c5f24a5afe690d12d
+    with:
+      java-version: '25'
+      project-directory: '.'
+      maven-profile: ''
+      component-id: maven_mc12111
+  maven_mc263:
+    uses: cndrbrbr/dev-standards/.github/workflows/java-maven-ci.yml@f2e60e2f0a11225deab6996c5f24a5afe690d12d
+    with:
+      java-version: '25'
+      project-directory: '.'
+      maven-profile: 'mc-26.3'
+      component-id: maven_mc263
+  maven_mc264:
+    uses: cndrbrbr/dev-standards/.github/workflows/java-maven-ci.yml@f2e60e2f0a11225deab6996c5f24a5afe690d12d
+    with:
+      java-version: '25'
+      project-directory: '.'
+      maven-profile: 'mc-26.4'
+      component-id: maven_mc264
+  policy_tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cndrbrbr/dev-standards
+          ref: f2e60e2f0a11225deab6996c5f24a5afe690d12d
+          path: policy
+          persist-credentials: false
+      - name: Policy tests (isolated positive and negative fixtures)
+        working-directory: project
+        env:
+          DEV_STANDARDS_POLICY: ${{ github.workspace }}/policy
+        run: python3 -m unittest discover -s tests -p test_dev_standards_policy.py -v
+  documentation:
+    needs: policy_tests
+    uses: cndrbrbr/dev-standards/.github/workflows/documentation.yml@f2e60e2f0a11225deab6996c5f24a5afe690d12d
+    with:
+      policy-sha: f2e60e2f0a11225deab6996c5f24a5afe690d12d
+      profile: profiles/dev-standards.json
+  quality:
+    if: always()
+    needs: [maven_mc12111, maven_mc263, maven_mc264, documentation]
+    uses: cndrbrbr/dev-standards/.github/workflows/quality-gate-v2.yml@f2e60e2f0a11225deab6996c5f24a5afe690d12d
+    with:
+      policy-sha: f2e60e2f0a11225deab6996c5f24a5afe690d12d
+      profile: profiles/dev-standards.json
+      needs-json: ${{ toJSON(needs) }}

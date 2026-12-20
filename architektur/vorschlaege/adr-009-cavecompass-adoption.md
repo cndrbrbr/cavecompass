@@ -65,3 +65,13 @@ Policy-Sollchecks (beabsichtigte Job-Identitäten; genaue Check-Suiten/Provider 
 - [ ] Post-Merge-Audit: tatsächliche lokale Adoption, Policy-Pin und Nachweise auf main; ADR Accepted nur bei belegter menschlicher Annahme, ggf. eigener Nachtrags-PR.
 
 Dieser Draft-Commit darf allein diesen Entwurf enthalten. Bestehende CI kann auf dem Entwurfsbranch regulär laufen; keine manuell ausgelösten Builds oder produktiven Aktionen in der Entwurfsphase. Gate 1 ist noch nicht erteilt.
+
+## 6. Gate-1-Implementierungsnachtrag (20.12.2026)
+Ausdrückliche Gate-1-Freigabe durch Nutzer für [CaveCompass #1](https://github.com/cndrbrbr/cavecompass/pull/1),
+Entwurfs-SHA `5bd5077db1884d0ae3a1955970cd1650d0ddc58d`, dokumentierter Umfang inkl.
+Pin, CI, Tests und Doku. Kein Merge ohne Gate 2, keine Einstellungsänderungen.
+Die ursprüngliche Entwurfskennzeichnung oben ist historisch; Implementierung
+auf demselben PR-Branch freigegeben, ADR weiterhin Proposed. Statische
+Nachzählung: 30 statt 31 @Test-Annotationen; tatsächliche Laufzahlen aus CI.
+Ergebnisse siehe [Testbericht](dev-standards-testbericht.md). Gate 2 und
+menschlicher Merge bleiben offen.
