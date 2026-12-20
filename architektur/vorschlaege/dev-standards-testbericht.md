@@ -3,7 +3,7 @@
 Gate 1 wurde ausdrücklich für Entwurfs-SHA `5bd5077db1884d0ae3a1955970cd1650d0ddc58d`,
 PR [#1](https://github.com/cndrbrbr/cavecompass/pull/1) und den dokumentierten
 Umfang samt Pin, CI, Tests und Doku erteilt. Gate 2 nicht erteilt.
-Zentraler Pin: `f2e60e2f0a11225deab6996c5f24a5afe690d12d`.
+Zentraler Pin: `b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4`.
 [Entwurf und Abnahmekriterien A1–A8](adr-009-cavecompass-adoption.md).
 
 ## Teststrategie
@@ -31,8 +31,11 @@ Vorhandene Build-/Release-CI unverändert.
   Policy-Pin und Blob-SHAs der verwendeten zentralen Skripte/Workflows/ADR verifiziert.
 - A6: Maven lokal nicht ausgeführt (Maven nicht installiert; JDK 21 statt 25).
   Drei Java-25-Verify-/Surefire-Jobs auf GitHub zwingend, kein Test-Skip.
-- A7: PR-CI für Implementierungs-Head noch nicht gelaufen; tatsächliche Resultate
-  und Artefakte vor Bereitstellung zur Review prüfen.
+- A7: erster PR-CI-Lauf auf `bb7423cee5a5a52955153d39774ad5a68095547a`
+  ([Run](https://github.com/cndrbrbr/cavecompass/actions/runs/50621026214)): `policy_tests`,
+  `documentation` und `maven_mc12111` erfolgreich; `maven_mc263` und `maven_mc264` in der
+  Parameterprüfung vor Maven fehlgeschlagen, `quality` als Folge fehlgeschlagen.
+  Bestehender Build erfolgreich.
 - A8: vorhandener Build-Workflow byteidentisch (Git-Blob
   `fac9e6e4b1a8eafa6b940f758eb1eb1dc4a90ce9`); freigegebene Diff-Liste
   vor Push gegen Basis prüfen. Keine Produktänderung, kein Deployment.
@@ -42,3 +45,10 @@ Historischer
 ist nur Baseline-Evidenz, nicht finaler PR-Nachweis.
 Gate 2, menschlicher Merge und Post-Merge-Audit bleiben ausstehend.
 Die Schutzregel-Detailabfrage ergab HTTP 403; fehlende Live-Evidenz blockiert KI-Merge.
+
+## Pin-Aktualisierung, 20.12.2026
+Pin auf `b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4` gesetzt
+([dev-standards PR #9](https://github.com/cndrbrbr/dev-standards/pull/9), erlaubt Punkte in Profilnamen).
+- Lokal mit exakt diesem Policy-Stand: 9 Policy-Testmethoden erfolgreich, zentraler Checker Exit 0.
+- Maven lokal nicht ausgeführt (nicht installiert).
+- CI auf dem Head mit neuem Pin bei Erstellung dieses Berichts ausstehend; Ergebnis im PR dokumentiert.

@@ -3,8 +3,8 @@ Datum: 20.12.2026 · Status: **Proposed**
 
 ## Kontext
 CaveCompass ist als exakter Name `cndrbrbr/cavecompass` im zentralen
-[ADR-009](https://github.com/cndrbrbr/dev-standards/blob/f2e60e2f0a11225deab6996c5f24a5afe690d12d/doxs/architecture/adr/README.md)
-registriert (akzeptierter zentraler Merge-SHA `f2e60e2f0a11225deab6996c5f24a5afe690d12d`).
+[ADR-009](https://github.com/cndrbrbr/dev-standards/blob/b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4/doxs/architecture/adr/README.md)
+registriert (akzeptierter zentraler Merge-SHA `b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4`).
 Die bisherige Buildmatrix bleibt erhalten. Lokale Policy und CI werden im
 Adoptions-PR vorgeschlagen und erst nach menschlicher Annahme auf main wirksam.
 

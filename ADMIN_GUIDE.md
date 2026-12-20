@@ -26,7 +26,7 @@ Hot-Reload-Funktion voraussetzen. Bei ausbleibendem Treffer Radius, Chunk-Ladung
 Offenheits-/Clustergrenzen prüfen. Bedienung siehe [Spielerhandbuch](USER_GUIDE.md).
 
 ## Governance und CI
-Zentraler ADR-009-Pin: `f2e60e2f0a11225deab6996c5f24a5afe690d12d`.
+Zentraler ADR-009-Pin: `b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4`.
 Die [lokale Entscheidung](architektur/adr/0001-adr-009-minecraft-ausnahme.md) bleibt
 bis zur menschlichen Annahme Proposed. Der bestehende Build und Tag-Release
 bleiben unverändert. PR-CI ergänzt drei profilbezogene Maven-/Surefire-Jobs,

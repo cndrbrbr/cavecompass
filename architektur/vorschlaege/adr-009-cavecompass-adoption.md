@@ -75,3 +75,14 @@ auf demselben PR-Branch freigegeben, ADR weiterhin Proposed. Statische
 Nachzählung: 30 statt 31 @Test-Annotationen; tatsächliche Laufzahlen aus CI.
 Ergebnisse siehe [Testbericht](dev-standards-testbericht.md). Gate 2 und
 menschlicher Merge bleiben offen.
+
+## 7. Pin-Aktualisierung (20.12.2026)
+Der erste CI-Lauf auf `bb7423cee5a5a52955153d39774ad5a68095547a` scheiterte für `mc-26.3` und `mc-26.4`: Der Maven-Adapter
+am Pin `f2e60e2f0a11225deab6996c5f24a5afe690d12d` ließ keinen Punkt in Profilnamen zu. Behoben zentral mit
+[dev-standards PR #9](https://github.com/cndrbrbr/dev-standards/pull/9), Merge-SHA
+`b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4`. Gate 1 wurde am 20.12.2026 im Chat ausdrücklich für
+CaveCompass #1, Stand `bb7423cee5a5a52955153d39774ad5a68095547a`, und die Pin-Aktualisierung auf diesen SHA erteilt.
+Alle Caller-Referenzen, Policy-Tests, AGENTS.md, ADR-0001, arc42 und Adminhandbuch verwenden
+den neuen Pin; Angaben zum alten Pin in den Abschnitten 1 bis 6 sind historisch.
+Register, Ausnahmelogik und übriger Umfang unverändert. Gate 2 und menschlicher
+Adoptionsmerge bleiben offen.

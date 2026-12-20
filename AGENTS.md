@@ -10,7 +10,7 @@ The preceding Gate 2 rule applies except for the explicit ADR-009 waiver of acti
 ## CaveCompass – lokaler Adoptionsrahmen
 
 Repository: `cndrbrbr/cavecompass`. Akzeptierte zentrale Revision:
-[`f2e60e2f0a11225deab6996c5f24a5afe690d12d`](https://github.com/cndrbrbr/dev-standards/blob/f2e60e2f0a11225deab6996c5f24a5afe690d12d/doxs/architecture/adr/README.md).
+[`b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4`](https://github.com/cndrbrbr/dev-standards/blob/b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4/doxs/architecture/adr/README.md).
 Lokale Entscheidung: [ADR-0001 (ADR-009)](architektur/adr/0001-adr-009-minecraft-ausnahme.md).
 Die vorgeschlagene Policy gilt nicht als angenommen, solange der berechtigte Mensch
 die Adoption nicht auf main angenommen und gemergt hat. Der Adoptions-PR selbst

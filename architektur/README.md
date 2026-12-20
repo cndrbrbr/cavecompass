@@ -12,7 +12,7 @@ Grenzen. Entwickler erhalten ein überprüfbares Build- und Review-Verfahren.
 ## 2. Randbedingungen
 Spigot 1.21.11, 26.3 und 26.4; Java-Bytecode 21, Builds mit JDK 25.
 Server-/API-Verhalten bestimmt die Integration. ADR-009 ist zentral akzeptiert am
-Pin `f2e60e2f0a11225deab6996c5f24a5afe690d12d`; die lokale Adoption ist
+Pin `b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4`; die lokale Adoption ist
 Proposed, erst durch menschliche Annahme auf main wirksam. Keine
 Änderung von Schutzregeln, Berechtigungen oder Server-Konfiguration.
 ## 3. Kontextabgrenzung

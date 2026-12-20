@@ -17,7 +17,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = Path(os.environ["DEV_STANDARDS_POLICY"]).resolve()
 PROFILE = json.loads((ROOT / "profiles/dev-standards.json").read_text())
-PIN = "f2e60e2f0a11225deab6996c5f24a5afe690d12d"
+PIN = "b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4"
 sys.path.insert(0, str(POLICY / "scripts"))
 from polyglot import require_results
 
