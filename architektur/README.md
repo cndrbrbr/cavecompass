@@ -52,12 +52,14 @@ als angenommene ADRs erfunden.
 Korrekte Suchgeometrie, Offenheits-/Clusterfilter, Eingabeprüfung und Höhenhinweis
 sichern bestehende JUnit-Tests. Der neue PR-Caller verlangt nichtleere,
 fehler- und skipfreie Surefire-Reports pro Profil sowie Policy- und Dokuprüfungen;
-der bestehende Build bleibt erforderlich. Gate 1 und Gate 2 bleiben getrennt,
+der bestehende Build bleibt erforderlich. Ein manueller Servertest mit simuliertem
+Spieler ([integration-test](../integration-test/run.sh)) prüft Kommando, Nadelziel und
+Höhenhinweis auf einem echten Spigot 26.4.1; er ist kein CI-Check. Gate 1 und Gate 2 bleiben getrennt,
 unbekannter Regel-/Review-/Checkstatus blockiert KI-Merge. Siehe [Testbericht](vorschlaege/dev-standards-testbericht.md).
 ## 11. Risiken und technische Schulden
 Große Radien/Cluster und viele Spieler erhöhen Suchaufwand; keine gemessenen
-Lastgrenzen. API-Kompatibilität wird gebaut, aber nicht mit Live-Servern neu
-validiert. Ohne technische Sperre sind menschliche Fehlmerges und Race Conditions
+Lastgrenzen. API-Kompatibilität wird gebaut; nur 26.4.1 ist zusätzlich per Servertest
+geprüft. Dieser nutzt Server-Interna und kann bei neuen Versionen Anpassungen brauchen. Ohne technische Sperre sind menschliche Fehlmerges und Race Conditions
 möglich. Branch-Schutzdetailabfrage lieferte HTTP 403; kein Nachweis vollständiger
 Regelabwesenheit. Unabhängige Live-Evidenz erforderlich; kein Regelabbau.
 ## 12. Glossar
