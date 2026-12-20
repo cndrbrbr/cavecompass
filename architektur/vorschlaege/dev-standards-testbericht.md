@@ -52,3 +52,12 @@ Pin auf `b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4` gesetzt
 - Lokal mit exakt diesem Policy-Stand: 9 Policy-Testmethoden erfolgreich, zentraler Checker Exit 0.
 - Maven lokal nicht ausgeführt (nicht installiert).
 - CI auf dem Head mit neuem Pin bei Erstellung dieses Berichts ausstehend; Ergebnis im PR dokumentiert.
+
+## Minecraft 26.4.1, 20.12.2026
+Eigener Folge-PR auf Basis von CaveCompass #1: Maven-Profil `mc-26.4.1` (Spigot-API
+`26.4.1-R0.1-SNAPSHOT`, `api-version` 26.4), vierter Maven-Job `maven_mc2641`, Build- und
+Release-Matrix erweitert. Der geprüfte Blob von `build.yml` ist damit `c8ee87fe53fe9e6b45c06683f795a5f3b3418f55`.
+Kein Java-Code geändert.
+- Lokal: 9 Policy-Testmethoden und zentraler Checker erfolgreich; Maven nicht installiert.
+- Nicht ausgeführt: Ladetest auf einem Spigot-Server 26.4.1.
+- CI-Ergebnis im PR dokumentiert.

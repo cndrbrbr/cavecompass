@@ -20,7 +20,7 @@ Gate 2 umfasst zusätzlich die ausdrückliche menschliche Merge-Freigabe.
 
 Lies vor Änderungen [arc42](architektur/README.md), den ADR, [Adminhandbuch](ADMIN_GUIDE.md),
 [Benutzerhandbuch](USER_GUIDE.md), README und relevante Tests. Der bisherige
-Build-/Release-Workflow bleibt verpflichtend, einschließlich aller drei Minecraft-Versionen.
+Build-/Release-Workflow bleibt verpflichtend, einschließlich aller vier Minecraft-Versionen.
 Sollprüfungen für einen normalen PR sind mindestens folgende Jobs (tatsächliche
 Check-Identitäten, Head und zusätzliche Policy-/Regelchecks unabhängig prüfen):
 
@@ -28,6 +28,7 @@ Check-Identitäten, Head und zusätzliche Policy-/Regelchecks unabhängig prüfe
 - dev-standards / maven_mc12111 / maven
 - dev-standards / maven_mc263 / maven
 - dev-standards / maven_mc264 / maven
+- dev-standards / maven_mc2641 / maven
 - dev-standards / policy_tests
 - dev-standards / documentation / docs
 - dev-standards / quality / quality-gate-v2

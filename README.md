@@ -80,11 +80,13 @@ Use JDK 25 for builds; the plugin bytecode target remains Java 21.
 mvn clean package                 # Minecraft/Spigot 1.21.11 (default)
 mvn clean package -P mc-26.3        # Minecraft/Spigot 26.3
 mvn clean package -P mc-26.4        # Minecraft/Spigot 26.4
+mvn clean package -P mc-26.4.1      # Minecraft/Spigot 26.4.1
 ```
 
-All three variants differ in their Spigot API dependency and plugin API version.
+The four variants differ in their Spigot API dependency and, except for 26.4 and
+26.4.1 (both `26.4`), in their plugin API version.
 Each produces a version-classified jar in `target/`. The existing CI builds
-all three on ordinary branch pushes and pull requests. A tag
+all four on ordinary branch pushes and pull requests. A tag
 `v<version>-mc<minecraft>` (e.g. `v0.10.1-mc26.4`) builds and publishes the
 matching version only.
 

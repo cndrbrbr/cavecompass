@@ -33,6 +33,14 @@
       "runner": "ubuntu-latest",
       "directory": ".",
       "test_mode": "surefire"
+    },
+    {
+      "id": "maven_mc2641",
+      "stack": "java-maven",
+      "runtime": "25",
+      "runner": "ubuntu-latest",
+      "directory": ".",
+      "test_mode": "surefire"
     }
   ]
 }

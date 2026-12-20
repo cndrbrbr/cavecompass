@@ -10,7 +10,7 @@ Spieler erhalten einen Kompass zur nächsten geeigneten Höhle oder einem Block-
 mit horizontaler Richtung und Höhenhinweis. Betreiber konfigurieren Suchaufwand und
 Grenzen. Entwickler erhalten ein überprüfbares Build- und Review-Verfahren.
 ## 2. Randbedingungen
-Spigot 1.21.11, 26.3 und 26.4; Java-Bytecode 21, Builds mit JDK 25.
+Spigot 1.21.11, 26.3, 26.4 und 26.4.1; Java-Bytecode 21, Builds mit JDK 25.
 Server-/API-Verhalten bestimmt die Integration. ADR-009 ist zentral akzeptiert am
 Pin `b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4`; die lokale Adoption ist
 Proposed, erst durch menschliche Annahme auf main wirksam. Keine
