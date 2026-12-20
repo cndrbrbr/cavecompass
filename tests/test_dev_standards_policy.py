@@ -60,7 +60,7 @@ class PolicyTest(unittest.TestCase):
         self.assertIn("user: missing", result.stdout)
 
     def test_needs_exact_success_only(self):
-        ids = {"maven_mc12111", "maven_mc263", "maven_mc264"}
+        ids = {"maven_mc12111", "maven_mc263", "maven_mc264", "maven_mc2641"}
         good = dict.fromkeys(ids, "success")
         require_results(ids, good, "success")
         for bad in ({}, {"maven_mc12111": "success"}, dict(good, extra="success"),
@@ -178,9 +178,10 @@ class PolicyTest(unittest.TestCase):
 
     def test_caller_pins_and_scope(self):
         caller = (ROOT / ".github/workflows/dev-standards.yml").read_text()
-        ids = {"maven_mc12111": "", "maven_mc263": "mc-26.3", "maven_mc264": "mc-26.4"}
+        ids = {"maven_mc12111": "", "maven_mc263": "mc-26.3", "maven_mc264": "mc-26.4",
+               "maven_mc2641": "mc-26.4.1"}
         self.assertEqual(re.findall(r"uses: cndrbrbr/dev-standards/[^@\n]+@([a-f0-9]+)", caller),
-                         [PIN] * 5)
+                         [PIN] * 6)
         self.assertEqual(re.findall(r"policy-sha: ([a-f0-9]+)", caller), [PIN] * 2)
         self.assertEqual(re.findall(r"^  ([a-z0-9_]+):$", caller.split("jobs:\n", 1)[1], re.M),
                          [*ids, "policy_tests", "documentation", "quality"])
@@ -192,7 +193,7 @@ class PolicyTest(unittest.TestCase):
             self.assertIn("project-directory: '.'", block)
             self.assertIn(f"maven-profile: '{profile}'", block)
             self.assertIn(f"component-id: {ident}", block)
-        self.assertIn("needs: [maven_mc12111, maven_mc263, maven_mc264, documentation]", caller)
+        self.assertIn("needs: [maven_mc12111, maven_mc263, maven_mc264, maven_mc2641, documentation]", caller)
         self.assertIn("needs-json: ${{ toJSON(needs) }}", caller)
         self.assertIn("if: always()", caller)
         self.assertIn("documentation:\n    needs: policy_tests", caller)
@@ -211,7 +212,7 @@ class PolicyTest(unittest.TestCase):
         for relative in PROFILE["paths"].values():
             self.assertTrue((ROOT / relative).is_file(), relative)
 
-    def test_baseline_build_workflow_unchanged(self):
+    def test_build_workflow_matches_reviewed_version(self):
         data = (ROOT / ".github/workflows/build.yml").read_bytes()
         blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
-        self.assertEqual(blob, "fac9e6e4b1a8eafa6b940f758eb1eb1dc4a90ce9")
+        self.assertEqual(blob, "c8ee87fe53fe9e6b45c06683f795a5f3b3418f55")

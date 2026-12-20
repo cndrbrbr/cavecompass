@@ -29,7 +29,7 @@ Offenheits-/Clustergrenzen prüfen. Bedienung siehe [Spielerhandbuch](USER_GUIDE
 Zentraler ADR-009-Pin: `b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4`.
 Die [lokale Entscheidung](architektur/adr/0001-adr-009-minecraft-ausnahme.md) bleibt
 bis zur menschlichen Annahme Proposed. Der bestehende Build und Tag-Release
-bleiben unverändert. PR-CI ergänzt drei profilbezogene Maven-/Surefire-Jobs,
+bleiben unverändert. PR-CI ergänzt vier profilbezogene Maven-/Surefire-Jobs,
 Policy-Tests, Dokumentationsprüfung und Quality Gate. Vollständige Sollchecks
 und unabhängige GitHub-Evidenz gemäß [AGENTS.md](AGENTS.md) prüfen; G1/G2 getrennt,
 keine Regeländerung oder Umgehung, kein Agenten-Adoptionsmerge.
