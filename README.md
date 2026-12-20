@@ -105,5 +105,5 @@ needed (`BlockLookup` abstracts the world away for this purpose).
 - [Player guide](USER_GUIDE.md)
 - [Administration guide](ADMIN_GUIDE.md)
 - [Architecture (arc42)](architektur/README.md)
-- [Local ADR-009 adoption (Proposed)](architektur/adr/0001-adr-009-minecraft-ausnahme.md)
+- [Local ADR-009 adoption (Accepted)](architektur/adr/0001-adr-009-minecraft-ausnahme.md)
 - [Development policy](AGENTS.md)

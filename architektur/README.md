@@ -13,7 +13,7 @@ Grenzen. Entwickler erhalten ein überprüfbares Build- und Review-Verfahren.
 Spigot 1.21.11, 26.3, 26.4 und 26.4.1; Java-Bytecode 21, Builds mit JDK 25.
 Server-/API-Verhalten bestimmt die Integration. ADR-009 ist zentral akzeptiert am
 Pin `b7f800cdd48fc32e1c7799bf7eb04c23cc0d77a4`; die lokale Adoption ist
-Proposed, erst durch menschliche Annahme auf main wirksam. Keine
+angenommen (Accepted, siehe Kapitel 9). Keine
 Änderung von Schutzregeln, Berechtigungen oder Server-Konfiguration.
 ## 3. Kontextabgrenzung
 Spieler interagieren über /cavecompass, Inventar und Tooltip. Spigot liefert
@@ -45,7 +45,7 @@ PersistentDataContainer am Item. Standardmäßig nur geladene Chunks. Keine
 neue Persistenz, Rechteprüfung oder Netzwerkabhängigkeit im Plugin.
 ## 9. Architekturentscheidungen
 [ADR-0001: lokale ADR-009-Adoption](adr/0001-adr-009-minecraft-ausnahme.md)
-(Proposed). Ergänzt nur Entwicklungs-Governance; bisherige technische
+(Accepted). Ergänzt nur Entwicklungs-Governance; bisherige technische
 Produktentscheidungen werden als Ist-Zustand beschrieben, nicht nachträglich
 als angenommene ADRs erfunden.
 ## 10. Qualitätsanforderungen
